@@ -18,4 +18,4 @@ jobs:
       # The older tests need pure-ftpd and proftpd, which build_test_server.sh
       # compiles, so only the tests that bring their own server run here.
       # Add a new one of those to this pattern.
-      - run: GOFTP_SKIP_SERVERS=1 go test -run 'PASVHost|PercentSigns' -v .
+      - run: GOFTP_SKIP_SERVERS=1 go test -run 'PASVHost|PercentSigns|Unwrap' -v .

@@ -97,7 +97,7 @@ Tests that start their own fake server need neither. With `GOFTP_SKIP_SERVERS=1`
 not started, so you can run just those tests:
 
 ```
-GOFTP_SKIP_SERVERS=1 go test -run 'PASVHost|PercentSigns' .
+GOFTP_SKIP_SERVERS=1 go test -run 'PASVHost|PercentSigns|Unwrap' .
 ```
 
 CI does the same. The older tests still need the real servers.
