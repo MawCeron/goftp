@@ -65,7 +65,7 @@ func lookupHosts(hosts []string, ipv6Lookup bool) ([]string, error) {
 
 			// consider not returning error if other hosts in the list work
 			if err != nil {
-				return nil, fmt.Errorf(`error resolving host "%s": %s`, hostnameOrIP, err)
+				return nil, fmt.Errorf(`error resolving host "%s": %w`, hostnameOrIP, err)
 			}
 
 			for _, ip := range ips {

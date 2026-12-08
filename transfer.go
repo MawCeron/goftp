@@ -37,7 +37,7 @@ func (c *Client) Retrieve(path string, dest io.Writer) error {
 			return err
 		} else if !canResume {
 			return ftpError{
-				err:       fmt.Errorf("%s (can't resume)", err),
+				err:       fmt.Errorf("%w (can't resume)", err),
 				temporary: true,
 			}
 		}
@@ -85,7 +85,7 @@ func (c *Client) Store(path string, src io.Reader) error {
 			}
 			if size == -1 {
 				return ftpError{
-					err:       fmt.Errorf("%s (resume failed)", err),
+					err:       fmt.Errorf("%w (resume failed)", err),
 					temporary: true,
 				}
 			}
@@ -98,7 +98,7 @@ func (c *Client) Store(path string, src io.Reader) error {
 					err,
 				)
 				return ftpError{
-					err:       fmt.Errorf("%s (resume failed)", err),
+					err:       fmt.Errorf("%w (resume failed)", err),
 					temporary: true,
 				}
 			}
@@ -118,7 +118,7 @@ func (c *Client) Store(path string, src io.Reader) error {
 			}
 		} else if !canResume {
 			return ftpError{
-				err:       fmt.Errorf("%s (can't resume)", err),
+				err:       fmt.Errorf("%w (can't resume)", err),
 				temporary: true,
 			}
 		}

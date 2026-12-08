@@ -152,7 +152,7 @@ func (pconn *persistentConn) sendCommand(f string, args ...interface{}) (int, st
 		pconn.broken = true
 		pconn.debug(`error sending command "%s": %s`, logName, err)
 		return 0, "", ftpError{
-			err:       fmt.Errorf("error writing command: %s", err),
+			err:       fmt.Errorf("error writing command: %w", err),
 			temporary: true,
 		}
 	}
@@ -174,7 +174,7 @@ func (pconn *persistentConn) readResponse() (int, string, error) {
 		pconn.broken = true
 		pconn.debug("error reading response: %s", err)
 		err = ftpError{
-			err:       fmt.Errorf("error reading response: %s", err),
+			err:       fmt.Errorf("error reading response: %w", err),
 			temporary: true,
 		}
 	}
@@ -361,7 +361,7 @@ PASV:
 	if pconn.config.IgnorePASVHost {
 		remoteHost, _, err = net.SplitHostPort(pconn.controlConn.RemoteAddr().String())
 		if err != nil {
-			return "", ftpError{err: fmt.Errorf("determining the remote host: %s", err)}
+			return "", ftpError{err: fmt.Errorf("determining the remote host: %w", err)}
 		}
 		if remoteHost != ip.String() {
 			pconn.debug("ignoring PASV host %s, using %s", ip, remoteHost)
@@ -461,7 +461,7 @@ func (pconn *persistentConn) listenActive() (*net.TCPListener, error) {
 	localAddr := pconn.controlConn.LocalAddr().String()
 	localHost, localPort, err := net.SplitHostPort(localAddr)
 	if err != nil {
-		return nil, ftpError{err: fmt.Errorf("error splitting local address: %s (%s)", err, localAddr)}
+		return nil, ftpError{err: fmt.Errorf("error splitting local address: %w (%s)", err, localAddr)}
 	}
 
 	if listenAddr == ":" {
@@ -474,23 +474,23 @@ func (pconn *persistentConn) listenActive() (*net.TCPListener, error) {
 
 	tcpAddr, err := net.ResolveTCPAddr("tcp", listenAddr)
 	if err != nil {
-		return nil, ftpError{err: fmt.Errorf("error parsing active listen addr: %s (%s)", err, listenAddr)}
+		return nil, ftpError{err: fmt.Errorf("error parsing active listen addr: %w (%s)", err, listenAddr)}
 	}
 
 	listener, err := net.ListenTCP("tcp", tcpAddr)
 	if err != nil {
-		return nil, ftpError{err: fmt.Errorf("error listening on %s for active transfer: %s", listenAddr, err)}
+		return nil, ftpError{err: fmt.Errorf("error listening on %s for active transfer: %w", listenAddr, err)}
 	}
 	pconn.debug("listening on %s for active connection", listener.Addr().String())
 
 	listenHost, listenPortStr, err := net.SplitHostPort(listener.Addr().String())
 	if err != nil {
-		return nil, ftpError{err: fmt.Errorf("error splitting listener addr: %s (%s)", err, listener.Addr().String())}
+		return nil, ftpError{err: fmt.Errorf("error splitting listener addr: %w (%s)", err, listener.Addr().String())}
 	}
 
 	listenPort, err := strconv.Atoi(listenPortStr)
 	if err != nil {
-		return nil, ftpError{err: fmt.Errorf("error parsing listen port: %s (%s)", err, listenPortStr)}
+		return nil, ftpError{err: fmt.Errorf("error parsing listen port: %w (%s)", err, listenPortStr)}
 	}
 
 	hostIP := net.ParseIP(listenHost)

@@ -262,7 +262,7 @@ func (c *Client) dataStringList(f string, args ...interface{}) ([]string, error)
 	if err = scanner.Err(); err != nil {
 		pconn.debug("error reading %s data: %s", cmd, err)
 		dataError = ftpError{
-			err:       fmt.Errorf("error reading %s data: %s", cmd, err),
+			err:       fmt.Errorf("error reading %s data: %w", cmd, err),
 			temporary: true,
 		}
 	}
@@ -361,7 +361,7 @@ func parseLIST(entry string, loc *time.Location, skipSelfParent bool) (os.FileIn
 
 	size, err := strconv.ParseUint(matches[5], 10, 64)
 	if err != nil {
-		return nil, ftpError{err: fmt.Errorf(`failed parsing LIST entry's size: %s (%s)`, err, entry)}
+		return nil, ftpError{err: fmt.Errorf(`failed parsing LIST entry's size: %w (%s)`, err, entry)}
 	}
 
 	var mtime time.Time
@@ -380,7 +380,7 @@ func parseLIST(entry string, loc *time.Location, skipSelfParent bool) (os.FileIn
 	}
 
 	if err != nil {
-		return nil, ftpError{err: fmt.Errorf(`failed parsing LIST entry's mtime: %s (%s)`, err, entry)}
+		return nil, ftpError{err: fmt.Errorf(`failed parsing LIST entry's mtime: %w (%s)`, err, entry)}
 	}
 
 	info := &ftpFile{
