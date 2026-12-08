@@ -49,6 +49,12 @@ func (e ftpError) Error() string {
 	}
 }
 
+// Unwrap lets errors.Is and errors.As reach the error that caused this one,
+// such as a certificate that failed verification.
+func (e ftpError) Unwrap() error {
+	return e.err
+}
+
 func (e ftpError) Temporary() bool {
 	return e.temporary || transientNegativeCompletionReply(e.code)
 }
