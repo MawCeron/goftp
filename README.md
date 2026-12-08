@@ -81,6 +81,8 @@ walking directories, FTPS, resuming transfers and sending raw commands.
   address, and a hostile one can point the connection anywhere. It is off by default. Also proposed
   upstream in [secsy/goftp#84](https://github.com/secsy/goftp/pull/84).
 - Listing a directory whose path contains a percent sign no longer corrupts the command.
+- Errors unwrap to their cause, so `errors.Is` and `errors.As` can tell, for example, a
+  certificate that failed verification from any other failure.
 - `go vet` passes and runs in CI.
 
 ---
